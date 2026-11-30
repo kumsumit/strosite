@@ -2,7 +2,7 @@
   "name": "stromule-website",
   "private": true,
   "scripts": {
-    "build": "python scripts/build_blog.py && python scripts/build.py",
+    "build": "python scripts/build_blog.py && python scripts/build_pages.py && python scripts/build.py",
     "test": "python scripts/check_blog_lint.py",
     "check": "node --check site.js && node --check region.js && npm test && npm run build && python scripts/check_seo.py",
     "preview": "python -m http.server 8000 --directory _site"

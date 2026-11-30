@@ -86,7 +86,7 @@ Switching systems does not have to mean losing years of records. A careful move 
 4. **Run both for a short time.** Keep the spreadsheet for a week or two as a reference while the team gets used to the new system.
 5. **Keep spreadsheets for analysis.** There is no need to give them up for planning and one-off calculations.
 
-Importing an existing product list matters because nobody wants to type a catalogue twice. Inventory CSV import is part of what Stromule is being built to support, alongside connected billing, stock and customer records. Stromule is in development and not yet available, but the steps above apply whichever system you choose.
+Importing an existing product list matters because nobody wants to type a catalogue twice. Inventory CSV import is part of what Stromule supports, alongside connected billing, stock and customer records. Stromule launches on 14 December 2026, and the steps above apply whichever system you choose.
 
 ## The bottom line
 

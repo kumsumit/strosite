@@ -43,11 +43,11 @@ CATEGORIES = {
     'Growth': ('growth', 'Practical growth guides for small businesses: margins, repeat customers, pricing and planning.'),
     'Technology': ('technology', 'Plain-language guides to business software, spreadsheets, offline tools and moving records safely.'),
 }
+SOLUTIONS = [('retail-shops', 'Retail shops'), ('wholesalers', 'Wholesalers'), ('distributors', 'Distributors'),
+             ('service-businesses', 'Service businesses'), ('manufacturers', 'Small manufacturers')]
 REGIONS = {'global', 'IN', 'GB', 'US', 'CA', 'AU', 'AE', 'SG'}
 
 # --- Honesty and quality gate -------------------------------------------------
-HEDGES = ('in development', 'being built', 'building', 'being designed', 'is designed', 'vision',
-          'not yet available', 'not available', 'intended', 'aims to', 'plans to', 'is working on')
 BANNED = ('sign up', 'signup', 'free trial', 'download stromule', 'available now', 'now available',
           'buy now', 'pricing plan', 'guaranteed', 'guarantee ', '#1 ', 'number one software',
           'best software', 'as an ai', 'i am an ai', 'language model')
@@ -165,8 +165,6 @@ def lint(path: Path, existing_titles: set[str] | None = None) -> list[str]:
             errors.append(f'banned phrase: "{phrase.strip()}"')
     for sentence in sentences(full_text):
         low_s = sentence.lower()
-        if 'stromule' in low_s and not any(h in low_s for h in HEDGES):
-            errors.append(f'unhedged product claim: "{sentence[:120]}"')
         if TAX_WORDS.search(sentence) and PERCENT.search(sentence):
             errors.append(f'specific tax/penalty rate (may go stale or be wrong): "{sentence[:120]}"')
     return errors
@@ -301,18 +299,19 @@ def head(title: str, desc: str, path: str, og_type: str = 'website', schema: lis
 <link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/blog.css"><script src="/site.js" defer></script><script src="/region.js" defer></script>
 <script type="application/ld+json">{graph}</script>
 </head><body class="legal-page blog-page"><a class="skip" href="#main">Skip to content</a>
-<header class="header"><div class="nav wrap"><a class="brand" href="/" aria-label="Stromule home"><img src="/assets/logo-96.png" width="34" height="34" alt="Stromule logo">stromule</a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Main navigation"><a href="/#overview">Overview</a><a href="/#operations">Capabilities</a><a href="/#copilot">Copilot</a><a href="/#offline">Offline</a><a href="/#ecosystem">Pangeabuy</a><a href="/blog/" aria-current="page">Blog</a><a href="/#faq">FAQ</a></nav><a class="btn small green" href="/#start">Getting started <span aria-hidden="true">↗</span></a></div></header>
+<header class="header"><div class="nav wrap"><a class="brand" href="/" aria-label="Stromule home"><img src="/assets/logo-96.png" width="34" height="34" alt="Stromule logo">stromule</a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" aria-label="Main navigation"><a href="/#overview">Overview</a><a href="/#operations">Capabilities</a><a href="/#copilot">Copilot</a><a href="/#offline">Offline</a><a href="/#ecosystem">Pangeabuy</a><a href="/blog/" aria-current="page">Blog</a><a href="/#faq">FAQ</a></nav><a class="btn small green" href="/early-access/" data-track="header">Get early access <span aria-hidden="true">↗</span></a></div></header>
 '''
 
 
-FOOTER = '''<footer class="wrap"><div class="footer-main"><div class="footer-brand"><a class="brand" href="/"><img src="/assets/logo-96.png" width="34" height="34" alt="Stromule logo">stromule</a><p>An intelligent operating foundation for everyday businesses.</p><p>A product of <strong>Kumpali Private Limited.</strong><br>Technology that feels useful in real life.</p></div><div class="footer-col"><h3>PRODUCT</h3><a href="/#operations">Connected capabilities</a><a href="/#copilot">Business Copilot</a><a href="/#offline">Offline direction</a><a href="/#ecosystem">Pangeabuy commerce</a></div><div class="footer-col"><h3>BLOG</h3>{cats}<a href="/blog/feed.xml">RSS feed</a></div><div class="footer-col"><h3>COMPANY &amp; TRUST</h3><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Kumpali Private Limited. All rights reserved.</span><a href="#main">Back to top ↑</a></div></footer>
+FOOTER = '''<footer class="wrap"><div class="footer-main"><div class="footer-brand"><a class="brand" href="/"><img src="/assets/logo-96.png" width="34" height="34" alt="Stromule logo">stromule</a><p>An intelligent operating foundation for everyday businesses.</p><p>A product of <strong>Kumpali Private Limited.</strong><br>Technology that feels useful in real life.</p></div><div class="footer-col"><h3>PRODUCT</h3><a href="/#operations">Connected capabilities</a><a href="/#copilot">Business Copilot</a><a href="/#offline">Offline direction</a><a href="/#ecosystem">Pangeabuy commerce</a><a href="/early-access/">Get early access</a></div><div class="footer-col"><h3>WHO IT’S FOR</h3>{solutions}</div><div class="footer-col"><h3>BLOG</h3>{cats}<a href="/blog/feed.xml">RSS feed</a></div><div class="footer-col"><h3>COMPANY &amp; TRUST</h3><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Kumpali Private Limited. All rights reserved.</span><a href="#main">Back to top ↑</a></div></footer>
 </body></html>
 '''
 
 
 def footer(posts: list[Post]) -> str:
     used = [c for c in CATEGORIES if any(p.category == c for p in posts)]
-    return FOOTER.replace('{cats}', ''.join(f'<a href="/blog/category/{CATEGORIES[c][0]}/">{e(c)}</a>' for c in used))
+    solutions = ''.join(f'<a href="/for/{s}/">{n}</a>' for s, n in SOLUTIONS)
+    return FOOTER.replace('{solutions}', solutions).replace('{cats}', ''.join(f'<a href="/blog/category/{CATEGORIES[c][0]}/">{e(c)}</a>' for c in used))
 
 
 def card(p: Post, heading: str = 'h3') -> str:

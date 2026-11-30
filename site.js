@@ -214,7 +214,7 @@ if (toc.length) {
 
 /* ---------- dialogs ---------- */
 const info = $('#info-dialog');
-const notices = { access: ['An operating foundation taking shape.', 'Stromule is in development. Registration is not open. Stromule launches on 14 December 2026. Pricing, supported countries and languages have not been announced. This site does not collect sign-ups or payments. Check stromule.com for future availability updates.'] };
+const notices = { access: ['Launching 14 December 2026.', 'Registration is not open yet. You can ask to be told when early access opens at stromule.com/early-access/. This site does not take payments.'] };
 const backdropClose = d => d.addEventListener('click', e => {
   if (e.target !== d) return;
   const b = d.getBoundingClientRect();
@@ -256,5 +256,53 @@ contactForm?.addEventListener('submit', async event => {
   } catch (err) { sdk = null; console.error(err); contactStatus.textContent = 'Network error. Please try again.'; }
   finally { sending = false; submit.disabled = false; }
 });
+
+
+/* ---------- Measurement and early access ---------- */
+// Cookieless, storage-free attribution: the source travels in the link (?src=...) and is sent
+// only when someone submits a form they chose to fill in. Set PLAUSIBLE_DOMAIN to turn on
+// aggregate page and event analytics (cookieless); leave empty to keep analytics off. If you
+// enable it, update the privacy policy first.
+const PLAUSIBLE_DOMAIN = '';
+const track = (name, props = {}) => { try { window.plausible?.(name, { props }); } catch { /* analytics must never break the page */ } };
+if (PLAUSIBLE_DOMAIN && !navigator.doNotTrack?.startsWith?.('1')) {
+  window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
+  const a = document.createElement('script'); a.defer = true; a.dataset.domain = PLAUSIBLE_DOMAIN;
+  a.src = 'https://plausible.io/js/script.tagged-events.js'; document.head.append(a);
+}
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('[data-track]');
+  if (el) track('CTA Click', { cta: el.dataset.track, page: location.pathname });
+});
+
+const eaForm = $('#ea-form'), eaStatus = $('#ea-status');
+if (eaForm) {
+  track('Early Access View', { src: new URLSearchParams(location.search).get('src') || 'direct' });
+  eaForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (sending) return;
+    if (!eaForm.checkValidity()) { eaForm.reportValidity(); return; }
+    const q = new URLSearchParams(location.search), fd = new FormData(eaForm);
+    fd.delete('consent');
+    const put = (k, v) => { if (v) fd.set('fi-text-' + k, String(v).slice(0, 300)); };
+    put('consent', 'yes ' + new Date().toISOString());
+    put('form_name', 'early-access');
+    put('src', q.get('src') || 'direct');
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) put(k, q.get(k));
+    try { put('referrer', document.referrer ? new URL(document.referrer).hostname : ''); } catch { /* ignore */ }
+    fd.set('fi-sender-fullName', String(fd.get('fi-sender-fullName') || '').replace(/[‘’]/g, "'").trim());
+    const submit = $('[type=submit]', eaForm);
+    sending = true; submit.disabled = true; eaStatus.textContent = 'Sending…';
+    try {
+      await loadSdk();
+      const { data, error } = await new Forminit().submit(FORM_ID, fd);
+      if (!error && typeof data?.hashId === 'string') {
+        eaForm.reset(); eaStatus.textContent = 'Thank you! We will email you when early access opens.';
+        track('Early Access Signup', { src: q.get('src') || 'direct' });
+      } else { console.error(error); eaStatus.textContent = 'Sorry, something went wrong. Please check your details and try again.'; }
+    } catch (err) { sdk = null; console.error(err); eaStatus.textContent = 'Network error. Please try again.'; }
+    finally { sending = false; submit.disabled = false; }
+  });
+}
 
 onScroll();

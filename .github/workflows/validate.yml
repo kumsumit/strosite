@@ -27,6 +27,8 @@ jobs:
         env:
           BLOG_STRICT: "1"
         run: python scripts/build_blog.py
+      - name: Build landing pages and early-access page
+        run: python scripts/build_pages.py
       - name: Build public website
         run: python scripts/build.py
       - name: Check metadata, links and crawler access

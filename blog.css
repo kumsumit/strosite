@@ -127,3 +127,34 @@
   .post-body{font-size:1.02rem}
   .post-body th,.post-body td{padding:10px 12px}
 }
+
+/* Landing pages (/for/...) and early access */
+.lp-hero{padding:150px 0 70px}
+.lp-hero h1{font-size:clamp(2.2rem,5vw,4rem);max-width:20ch;margin:18px 0 22px;text-wrap:balance}
+.lp-hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+.lp-hero-grid h1{max-width:16ch}
+.lp-answer{font-size:clamp(1.08rem,1.7vw,1.3rem);max-width:60ch;color:var(--ink);margin-bottom:26px}
+.lp-hero .fine{margin-top:14px}
+.lp-section{padding:clamp(44px,7vw,84px) 0}
+.lp-alt{background:var(--paper-2)}
+.lp-section h2{font-size:clamp(1.7rem,3.4vw,2.6rem);margin-bottom:28px;text-wrap:balance}
+.lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.lp-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.lp-card h3{margin-bottom:10px}
+.lp-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
+.lp-split h2{margin-bottom:14px}
+.lp-list{padding-left:1.2em;display:grid;gap:12px}
+.lp-list li{color:var(--ink-2);padding-left:4px}
+.lp-others{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;font-size:.95rem}
+.lp-others span{color:var(--mute)}
+.lp-others a{color:var(--green);text-underline-offset:3px}
+.ea-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,3vw,34px);box-shadow:var(--shadow)}
+.ea-form label{display:block;font-weight:600;font-size:.88rem;margin-top:14px}
+.ea-form input:not([type=checkbox]),.ea-form select{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.ea-form input:focus,.ea-form select:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(15,143,104,.15)}
+.ea-form .ea-check{display:flex;gap:12px;align-items:flex-start;font-weight:400;line-height:1.5}
+.ea-form .ea-check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--green)}
+.ea-form .ea-check a{color:var(--green)}
+.ea-form .btn{margin-top:18px}
+.ea-status{min-height:1.4em;margin-top:12px;font-size:.92rem;color:var(--green)}
+@media (max-width:860px){.lp-hero-grid,.lp-split{grid-template-columns:1fr;gap:28px}.lp-hero{padding-top:120px}}

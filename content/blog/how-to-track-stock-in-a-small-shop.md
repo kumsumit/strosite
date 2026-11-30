@@ -86,7 +86,7 @@ Counting deliveries when they arrive, and writing off damaged goods the same day
 
 The weakness of most manual systems is that stock and sales live in different places. The bill says two bags were sold; the stock register only knows if someone remembers to update it. Every gap between the two creates a mismatch you have to investigate later.
 
-The more closely your sales and stock records are tied together, the less counting and correcting you need to do. That connection, where a sale reduces available stock automatically and a supplier delivery adds to it, is at the heart of what Stromule is being built to do. Stromule is in development and not yet available, so for now the routine above works with a notebook, a spreadsheet or whichever tool you already use.
+The more closely your sales and stock records are tied together, the less counting and correcting you need to do. That connection, where a sale reduces available stock automatically and a supplier delivery adds to it, is at the heart of what Stromule does. Stromule launches on 14 December 2026, and until then the routine above works with a notebook, a spreadsheet or whichever tool you already use.
 
 ## Your stock-tracking checklist
 

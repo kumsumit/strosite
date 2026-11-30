@@ -15,6 +15,8 @@ Requires Python 3.10+ and Node 22+. Once: `npm ci` and `python -m pip install -r
 - `assets/`: logos, favicons and the social preview image.
 - `blog.css`, `content/blog/`, `scripts/build_blog.py`: the blog (styles, Markdown posts, generator); see "Blog and CMS" below.
 - `admin/`: the CMS at /admin/ (Sveltia CMS config and page).
+- `scripts/build_pages.py`, `scripts/pages_data.py`: the early-access page and the audience landing pages at /for/<slug>/ (content lives in `pages_data.py`; edit there).
+- `MEASUREMENT.md`: how to tell whether search traffic produces early-access sign-ups and enquiries.
 - `region.js`: regional terms for visitors outside India.
 - `scripts/`: build (`build.py`), SEO/crawl validation, HTTP smoke tests and IndexNow submission.
 - `COMPETITIVE_POSITIONING.md`, `SEO.md`, `SEO_AUDIT.md`, `CRAWLER_POLICY.md`: research and policy notes (not published).
@@ -25,7 +27,7 @@ Every animation explains something: a sale flowing through stock, the account an
 
 ## Content rules
 
-Stromule is in development. Do not add claims about availability, pricing, launch timing, integrations or compliance that are not confirmed.
+Launch is 14 December 2026. Do not add claims about pricing, integrations (such as Tally), direct Excel import or tax/GST compliance that are not confirmed.
 
 ## Blog and CMS — November 2026
 

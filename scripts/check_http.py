@@ -4,7 +4,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 p = argparse.ArgumentParser(); p.add_argument('--base-url', default='https://stromule.com'); args = p.parse_args()
 base = args.base_url.rstrip('/')
-for route in ('/', '/privacy.html', '/terms.html', '/robots.txt', '/sitemap.xml', '/llms.txt', '/assets/social.png', '/indexnow-key.txt'):
+for route in ('/', '/privacy.html', '/terms.html', '/early-access/', '/for/retail-shops/', '/robots.txt', '/sitemap.xml', '/llms.txt', '/assets/social.png', '/indexnow-key.txt'):
     with urlopen(base+route, timeout=20) as response:
         assert response.status == 200, (route, response.status)
         assert 'noindex' not in response.headers.get('X-Robots-Tag', '').lower(), route
@@ -17,4 +17,4 @@ try:
     raise AssertionError('Missing page must return 404')
 except HTTPError as error:
     assert error.code == 404, error.code
-print('HTTP checks passed: 8 public resources, 7 simulated user agents, missing route 404.')
+print('HTTP checks passed: 10 public resources, 7 simulated user agents, missing route 404.')

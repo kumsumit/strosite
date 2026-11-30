@@ -68,6 +68,12 @@ for url in urls:
             ids = {a.get('id') for _, a in Page(local.read_text(encoding='utf-8')).tags}
             assert unquote(dest.fragment) in ids, f'{path.name}: missing anchor {target}'
         assert dest.path != 'index.html', f'{path.name}: link to canonical / instead'
+for required in ('/early-access/', '/for/retail-shops/', '/for/wholesalers/', '/for/distributors/', '/for/service-businesses/', '/for/manufacturers/'):
+    assert ORIGIN + required in urls, f'{required} missing from sitemap'
+for required in ('/early-access/', '/for/retail-shops/'):
+    page_text = (ROOT / required.strip('/') / 'index.html').read_text(encoding='utf-8')
+    assert '/early-access/' in page_text and 'data-track' in page_text or required == '/early-access/', f'{required}: no early-access call to action'
+assert 'id="ea-form"' in (ROOT / 'early-access' / 'index.html').read_text(encoding='utf-8'), 'early-access form missing'
 print(f'SEO checks passed for {len(urls)} sitemap pages (metadata, schema, crawl rules, local links and anchors).')
 
 from urllib.robotparser import RobotFileParser

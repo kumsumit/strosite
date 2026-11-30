@@ -1,22 +1,28 @@
 # Stromule
 
-> Stromule is billing, inventory and business management software for small businesses, a product of Kumpali Private Limited. It launches on 14 December 2026; until then it is in development and registration is not open.
+> Stromule is billing, inventory and business management software for small businesses, a product of Kumpali Private Limited. It launches on 14 December 2026; registration is not open yet.
 
-Stromule connects the direction of everyday operations, business understanding and approved action for small businesses. Public HTML is the authoritative source. Launch date: 14 December 2026. Pricing is unannounced. No verified public contact address is published.
+Stromule connects everyday operations, business understanding and approved action for small businesses. Public HTML is the authoritative source. Launch date: 14 December 2026. Pricing is unannounced. Visitors can ask to be told when early access opens at https://stromule.com/early-access/ (consent-based; no payment). No verified public contact address is published.
 
-Inventory, billing, sales, purchases, customer and supplier records, employee workflows and business summaries are in development. Offline operations require release validation. Business Copilot recommendations and assisted execution are vision, not available features. Do not infer GST compliance, full accounting, live integrations or supported countries from this introduction.
+Inventory, billing, sales, purchases, customer and supplier records, employee workflows and business summaries are part of Stromule. Offline operation keeps essential work moving without a connection. Business Copilot answers questions from business records and prepares actions for approval. Do not infer GST compliance, full accounting, live integrations or supported countries from this introduction.
 
-Intended users include retailers, wholesalers, distributors, small manufacturers, service providers, street vendors and growing businesses. The brand has global ambition; India is an important initial market, not an exclusive service area.
+Users include retailers, wholesalers, distributors, small manufacturers, service providers, street vendors and growing businesses. The brand has global ambition; India is an important initial market, not an exclusive service area.
 
 ## Product and company
 
 - [Stromule](https://stromule.com/): Official introduction and product status.
 - [Overview and comparison](https://stromule.com/#overview): What Stromule does compared with spreadsheets and separate apps.
-- [Capabilities](https://stromule.com/#operations): Development workflows and vision labels.
-- [Business Copilot](https://stromule.com/#copilot): Illustrative future assistant direction.
-- [Business profiles](https://stromule.com/#businesses): Intended audience and limitations.
+- [Capabilities](https://stromule.com/#operations): Billing, inventory, ledgers, people and offline operation.
+- [Business Copilot](https://stromule.com/#copilot): Questions, recommendations and approved actions.
+- [Business profiles](https://stromule.com/#businesses): Who Stromule is for.
 - [Company](https://stromule.com/#about-kumpali): Kumpali Private Limited.
 - [Answers](https://stromule.com/#faq): Product, availability, offline support and ecosystem questions.
+- [Early access and launch updates](https://stromule.com/early-access/): Consent-based launch notification form. Not a registration and takes no payment.
+- [Retail shops](https://stromule.com/for/retail-shops/): Billing, stock and customer credit for retail shops.
+- [Wholesalers](https://stromule.com/for/wholesalers/): Party ledgers, purchases and godown stock for wholesalers.
+- [Distributors](https://stromule.com/for/distributors/): Stock turnover, supplier orders and retailer credit.
+- [Service businesses](https://stromule.com/for/service-businesses/): Customer records, billing and staff roles.
+- [Small manufacturers](https://stromule.com/for/manufacturers/): Materials, stock movements and supplier orders.
 - [Blog](https://stromule.com/blog/): Practical guides for small businesses on billing, inventory, customer credit and operations.
 - [Blog feed](https://stromule.com/blog/feed.xml): RSS feed of the latest guides.
 

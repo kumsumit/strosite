@@ -104,7 +104,7 @@ If the total keeps rising week after week, the shop is funding its customers wit
 
 A paper khata can work well for a few dozen customers. As the shop grows, the same problems appear more often: balances added up wrong, pages damaged, and no quick way to see who has been overdue the longest. A digital ledger solves most of these because it totals balances automatically and keeps the history of every entry.
 
-Connecting credit to billing matters even more. When a credit sale is billed, the customer’s balance should update at the same moment, without a second entry. That connected flow, from the bill to the customer account to a reminder you approve, is part of what Stromule is being built to do. Stromule is in development and not yet available, but the habits in this guide work today with a notebook or any ledger you already use.
+Connecting credit to billing matters even more. When a credit sale is billed, the customer’s balance should update at the same moment, without a second entry. That connected flow, from the bill to the customer account to a reminder you approve, is part of what Stromule does. Stromule launches on 14 December 2026, and the habits in this guide work today with a notebook or any ledger you already use.
 
 ## A simple checklist
 

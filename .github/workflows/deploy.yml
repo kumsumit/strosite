@@ -33,6 +33,8 @@ jobs:
         run: npm test
       - name: Build blog (publishes posts that are not drafts and whose date has passed)
         run: python scripts/build_blog.py
+      - name: Build landing pages and early-access page
+        run: python scripts/build_pages.py
       - name: Build public artifact and sitemap
         run: python scripts/build.py
       - name: Check crawlability and SEO

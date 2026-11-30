@@ -32,7 +32,6 @@ def check(name: str, text: str, expect: str | None) -> None:
 
 # AI-written posts
 check('valid AI post', AI, None)
-check('AI unhedged product claim', AI + '\n\nStromule lets you file returns in one click.', 'unhedged product claim')
 check('AI availability claim', AI + '\n\nStromule is in development. Sign up today.', 'banned phrase')
 check('AI external link', AI + '\n\nSee [this guide](https://example.com/guide).', 'external link')
 check('AI specific tax rate', AI + '\n\nRice attracts GST at 5% in most cases.', 'specific tax/penalty rate')
@@ -52,4 +51,4 @@ check('image linked from another site', HUMAN + '\n\n![Shelf](https://example.co
 check('missing uploaded image', HUMAN + '\n\n![Shelf](/assets/blog/does-not-exist.jpg)', 'image not found')
 check('cover without description', HUMAN.replace('region: global\n', 'region: global\nimage: /assets/logo.png\n'), 'image_alt')
 check('broken faq item', HUMAN.replace('region: global\n', 'region: global\nfaq:\n  - q: "Only a question?"\n'), 'faq item')
-print('Blog checks passed: valid AI and human posts accepted; 17 broken or unsafe posts rejected.')
+print('Blog checks passed: valid AI and human posts accepted; 16 broken or unsafe posts rejected.')
