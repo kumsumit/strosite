@@ -285,7 +285,7 @@ def head(title: str, desc: str, path: str, og_type: str = 'website', schema: lis
     img_url, img_w, img_h, img_alt = image or (f'{ORIGIN}/assets/social.png', 1200, 630, 'Stromule — Technology that feels useful in real life.')
     graph = json.dumps({'@context': 'https://schema.org', '@graph': schema or []}, ensure_ascii=False)
     return f'''<!doctype html>
-<html lang="en"><head>
+<html lang="en-IN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -295,7 +295,7 @@ def head(title: str, desc: str, path: str, og_type: str = 'website', schema: lis
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{img_url}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Stromule Blog" href="{ORIGIN}/blog/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="{FONTS}" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="{FONTS}" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="{FONTS}" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/blog.css"><script src="/site.js" defer></script><script src="/region.js" defer></script>
 <script type="application/ld+json">{graph}</script>
 </head><body class="legal-page blog-page"><a class="skip" href="#main">Skip to content</a>
@@ -303,7 +303,7 @@ def head(title: str, desc: str, path: str, og_type: str = 'website', schema: lis
 '''
 
 
-FOOTER = '''<footer class="wrap"><div class="footer-main"><div class="footer-brand"><a class="brand" href="/"><img src="/assets/logo-96.png" width="34" height="34" alt="Stromule logo">stromule</a><p>An intelligent operating foundation for everyday businesses.</p><p>A product of <strong>Kumpali Private Limited.</strong><br>Technology that feels useful in real life.</p></div><div class="footer-col"><h3>PRODUCT</h3><a href="/#operations">Connected capabilities</a><a href="/#copilot">Business Copilot</a><a href="/#offline">Offline direction</a><a href="/#ecosystem">Pangeabuy commerce</a><a href="/early-access/">Get early access</a></div><div class="footer-col"><h3>WHO IT’S FOR</h3>{solutions}</div><div class="footer-col"><h3>BLOG</h3>{cats}<a href="/blog/feed.xml">RSS feed</a></div><div class="footer-col"><h3>COMPANY &amp; TRUST</h3><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Kumpali Private Limited. All rights reserved.</span><a href="#main">Back to top ↑</a></div></footer>
+FOOTER = '''<footer class="wrap"><div class="footer-main"><div class="footer-brand"><a class="brand" href="/"><img src="/assets/logo-96.png" width="34" height="34" alt="Stromule logo">stromule</a><p>An intelligent operating foundation for everyday businesses.</p><p>A product of <strong>Kumpali Private Limited.</strong><br>Technology that feels useful in real life.</p></div><div class="footer-col"><h3>PRODUCT</h3><a href="/features/">All features</a><a href="/features/inventory-management/">Inventory management</a><a href="/features/billing/">Shop billing</a><a href="/features/customer-credit/">Customer credit</a><a href="/#copilot">Business Copilot</a><a href="/#offline">Offline direction</a><a href="/#ecosystem">Pangeabuy commerce</a><a href="/early-access/">Get early access</a></div><div class="footer-col"><h3>WHO IT’S FOR</h3>{solutions}</div><div class="footer-col"><h3>BLOG</h3>{cats}<a href="/blog/feed.xml">RSS feed</a></div><div class="footer-col"><h3>COMPANY &amp; TRUST</h3><a href="/about/">About Stromule</a><a href="https://www.kumpali.com" target="_blank" rel="noopener">About Kumpali ↗</a><a href="/contact/">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms &amp; Conditions</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> Kumpali Private Limited. All rights reserved.</span><a href="#main">Back to top ↑</a></div></footer>
 </body></html>
 '''
 

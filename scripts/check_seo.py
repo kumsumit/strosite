@@ -68,12 +68,29 @@ for url in urls:
             ids = {a.get('id') for _, a in Page(local.read_text(encoding='utf-8')).tags}
             assert unquote(dest.fragment) in ids, f'{path.name}: missing anchor {target}'
         assert dest.path != 'index.html', f'{path.name}: link to canonical / instead'
-for required in ('/early-access/', '/for/retail-shops/', '/for/wholesalers/', '/for/distributors/', '/for/service-businesses/', '/for/manufacturers/'):
+for required in ('/early-access/', '/about/', '/contact/', '/for/', '/features/', '/features/billing/', '/features/inventory-management/', '/features/customer-credit/', '/for/kirana-stores/', '/for/retail-shops/', '/for/wholesalers/', '/for/distributors/', '/for/service-businesses/', '/for/manufacturers/'):
     assert ORIGIN + required in urls, f'{required} missing from sitemap'
 for required in ('/early-access/', '/for/retail-shops/'):
     page_text = (ROOT / required.strip('/') / 'index.html').read_text(encoding='utf-8')
     assert '/early-access/' in page_text and 'data-track' in page_text or required == '/early-access/', f'{required}: no early-access call to action'
 assert 'id="ea-form"' in (ROOT / 'early-access' / 'index.html').read_text(encoding='utf-8'), 'early-access form missing'
+# Orphan check: every indexable page must be linked from at least one other indexable page.
+linked = set()
+for url in urls:
+    path = ROOT / (urlsplit(url).path.lstrip('/') or 'index.html')
+    if path.is_dir(): path /= 'index.html'
+    for t, a in Page(path.read_text(encoding='utf-8')).tags:
+        href = a.get('href') if t == 'a' else None
+        if href and not urlsplit(href).scheme:
+            target = urlsplit(href).path
+            if target and target != urlsplit(url).path:
+                linked.add(ORIGIN + (target if target.startswith('/') else '/' + target))
+orphans = [u for u in urls if u != ORIGIN + '/' and u not in linked and not u.endswith('/index.html')]
+assert not orphans, f'Orphan pages (no internal links): {orphans}'
+for url in urls:
+    path = ROOT / (urlsplit(url).path.lstrip('/') or 'index.html')
+    if path.is_dir(): path /= 'index.html'
+    assert '<html lang="en-IN"' in path.read_text(encoding='utf-8'), f'{path}: expected lang en-IN for the Indian market'
 print(f'SEO checks passed for {len(urls)} sitemap pages (metadata, schema, crawl rules, local links and anchors).')
 
 from urllib.robotparser import RobotFileParser

@@ -158,3 +158,10 @@
 .ea-form .btn{margin-top:18px}
 .ea-status{min-height:1.4em;margin-top:12px;font-size:.92rem;color:var(--green)}
 @media (max-width:860px){.lp-hero-grid,.lp-split{grid-template-columns:1fr;gap:28px}.lp-hero{padding-top:120px}}
+.ea-form textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.ea-form textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(15,143,104,.15)}
+.lp-hero .table-wrap,.lp-alt .table-wrap{overflow-x:auto}
+.lp-alt table{width:100%;border-collapse:collapse;background:var(--card)}
+.lp-alt caption{text-align:left;font:700 1.1rem var(--display);margin-bottom:12px}
+.lp-alt th,.lp-alt td{padding:12px 14px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
