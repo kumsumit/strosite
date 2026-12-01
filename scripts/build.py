@@ -46,7 +46,7 @@ def build():
     for pattern in ('*.css', '*.js'):
         for source in ROOT.glob(pattern): shutil.copy2(source, OUT / source.name)
     for name in ('assets',): shutil.copytree(ROOT / name, OUT / name)
-    for name in ('CNAME', '.nojekyll', 'favicon.ico', 'robots.txt', 'llms.txt', 'indexnow-key.txt'):
+    for name in ('CNAME', '.nojekyll', 'favicon.ico', 'robots.txt', 'llms.txt', 'indexnow-key.txt', 'BingSiteAuth.xml'):
         shutil.copy2(ROOT / name, OUT / name)
     # CMS at /admin/: page (copied above as HTML), config and the pinned Sveltia CMS bundle.
     cms = ROOT / 'node_modules' / '@sveltia' / 'cms' / 'dist' / 'sveltia-cms.js'
