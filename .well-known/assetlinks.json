@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.stromule.app",
+      "sha256_cert_fingerprints": [
+        "7B:CA:C3:BE:60:B8:AE:7D:7D:CF:CB:B6:C0:E5:63:A1:53:DB:FF:58:EB:92:A2:9E:81:73:49:59:D3:68:EF:C3"
+      ]
+    }
+  }
+]

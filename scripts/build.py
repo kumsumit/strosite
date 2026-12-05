@@ -29,17 +29,31 @@ def lastmod_for(route):
 
 APP_PACKAGE = 'com.stromule.app'
 
+FINGERPRINT = re.compile(r'([0-9A-F]{2}:){31}[0-9A-F]{2}')
+
+def check_assetlinks(links):
+    """Refuse a malformed or placeholder file: a wrong fingerprint silently breaks passkeys."""
+    for link in links:
+        for f in link['target']['sha256_cert_fingerprints']:
+            if not FINGERPRINT.fullmatch(f): raise SystemExit(f'assetlinks.json: not a SHA-256 fingerprint: {f}')
+
 def write_assetlinks():
     """Digital Asset Links: lets the Android app use passkeys for this domain (WebAuthn relying party).
 
     The signing-certificate SHA-256 fingerprints come from ANDROID_SIGNING_SHA256 (comma separated,
     AA:BB:... form), never from the repository: the default Android *debug* key is shared by every
     developer, so listing it on the production domain would let anyone's debug build use these passkeys.
-    Without the variable no file is written and the app cannot use passkeys (device-key login still works).
+    Without the variable the committed .well-known/assetlinks.json (release certificate) is copied as is.
     """
     raw = os.environ.get('ANDROID_SIGNING_SHA256', '').strip()
+    committed = ROOT / '.well-known' / 'assetlinks.json'
     if not raw:
-        print('ANDROID_SIGNING_SHA256 not set: /.well-known/assetlinks.json not generated (passkeys unavailable)')
+        if committed.exists():
+            check_assetlinks(json.loads(committed.read_text(encoding='utf-8')))
+            dest = OUT / '.well-known'; dest.mkdir(exist_ok=True); shutil.copy2(committed, dest / 'assetlinks.json')
+            print('Copied /.well-known/assetlinks.json')
+        else:
+            print('No .well-known/assetlinks.json and ANDROID_SIGNING_SHA256 not set: passkeys unavailable')
         return
     fingerprints = [f.strip().upper() for f in raw.split(',') if f.strip()]
     for f in fingerprints:

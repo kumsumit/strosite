@@ -49,12 +49,10 @@ Setup, once: in GitHub, **Settings → Pages → Source: GitHub Actions** (this 
 
 The Android app signs users in with WebAuthn passkeys whose relying party is `stromule.com`. Android
 only allows that when `https://stromule.com/.well-known/assetlinks.json` names the app and its signing
-certificate. `scripts/build.py` writes that file when `ANDROID_SIGNING_SHA256` is set at build time:
+certificate. The committed `.well-known/assetlinks.json` lists the **release** certificate of
+`com.stromule.app`; `scripts/build.py` copies it into `_site` (and checks the fingerprints are well formed).
 
-```sh
-ANDROID_SIGNING_SHA256="AA:BB:...:FF" python scripts/build.py
-```
-
-Use the **release** (Play App Signing / upload-and-app-signing) certificate fingerprint. Never list the
-Android debug key: every developer shares it, so any debug build could then use the site's passkeys.
-Without the variable no file is written and the app falls back to its device-key login only.
+* Changing the signing certificate (or adding Play App Signing's) means editing the fingerprint list.
+  With Play App Signing, add the "App signing key certificate" SHA-256 from Play Console as well.
+* `ANDROID_SIGNING_SHA256="AA:BB:..." python scripts/build.py` overrides the file at build time.
+* Never list the Android debug key: every developer shares it, so any debug build could then use the site's passkeys.
