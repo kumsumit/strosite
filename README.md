@@ -45,7 +45,9 @@ Create the token once: GitHub → **Settings → Developer settings → Personal
 
 Setup, once: in GitHub, **Settings → Pages → Source: GitHub Actions** (this also fixes the missing `assets/interactive/` bundle on the live site).
 
-## Passkeys for the Stromule app (Digital Asset Links)
+## Passkeys and app links for the Stromule app (Digital Asset Links)
+
+The same file also grants `handle_all_urls`, so `https://stromule.com/app/<screen>` opens the Android app (e.g. `/app/product/42`); browsers without the app get the site.
 
 The Android app signs users in with WebAuthn passkeys whose relying party is `stromule.com`. Android
 only allows that when `https://stromule.com/.well-known/assetlinks.json` names the app and its signing
