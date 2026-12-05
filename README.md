@@ -44,3 +44,17 @@ Create the token once: GitHub → **Settings → Developer settings → Personal
 **Regional terms.** `region.js` swaps a few everyday terms (shop type, tax name, accounting tool, "khata") for visitors outside India, using the browser's own time zone and language, and lists blog posts for the visitor's country first. Crawlers keep the Indian default copy so one consistent version is indexed. Mark a term in HTML with `<span data-term="tax">GST</span>` (`shops`, `khata`, `acct`, `tax`).
 
 Setup, once: in GitHub, **Settings → Pages → Source: GitHub Actions** (this also fixes the missing `assets/interactive/` bundle on the live site).
+
+## Passkeys for the Stromule app (Digital Asset Links)
+
+The Android app signs users in with WebAuthn passkeys whose relying party is `stromule.com`. Android
+only allows that when `https://stromule.com/.well-known/assetlinks.json` names the app and its signing
+certificate. `scripts/build.py` writes that file when `ANDROID_SIGNING_SHA256` is set at build time:
+
+```sh
+ANDROID_SIGNING_SHA256="AA:BB:...:FF" python scripts/build.py
+```
+
+Use the **release** (Play App Signing / upload-and-app-signing) certificate fingerprint. Never list the
+Android debug key: every developer shares it, so any debug build could then use the site's passkeys.
+Without the variable no file is written and the app falls back to its device-key login only.
